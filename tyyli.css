@@ -21,6 +21,8 @@
   --t2:1.5rem;
   --t3:clamp(1.5rem,1.1rem + 1.7vw,2.25rem);
   --t4:clamp(2.25rem,1.4rem + 4vw,5.0625rem);
+  /* Osio-otsikko jää selvästi nimen ja projektin nimen alle (D127, D147) */
+  --t35:clamp(2rem,1rem + 2.3vw,3rem);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -76,7 +78,7 @@ nav [aria-current]{color:var(--red)}
 .links a,.tl{display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:.625rem .5rem;font-weight:600;line-height:1.5rem;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em;text-decoration-color:oklch(19% .012 260 / .35)}
 .links svg,.tl svg{width:.8125rem;height:.8125rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
 @media (hover:hover){
-  nav a:hover,.links a:hover,.tl:hover,h3 a:hover{color:var(--red);text-decoration-color:currentColor}
+  nav a:hover,.links a:hover,.tl:hover,.work h2 a:hover,h3 a:hover{color:var(--red);text-decoration-color:currentColor}
   .button:hover{filter:brightness(var(--hover))}
 }
 
@@ -90,21 +92,21 @@ h1.nimi-h::before{content:"";position:absolute;z-index:-1;inset:-1rem calc(var(-
 .lead{font-size:var(--t3);line-height:1.18;line-height:round(1.18em,1px);font-weight:600;letter-spacing:-.018em}
 /* Kokonaiset pikselit pitävät napin tekstin ja reunat samassa rasterissa */
 .intro .lead{max-width:20ch;margin-bottom:var(--s6)}
-.intro figure img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
 figcaption,.cap{color:var(--ink2);padding-top:var(--s2)}
 
 section{padding-block:var(--section)}
-h1.t,h2{font-family:"AK Display",Archivo,Arial,sans-serif;font-size:var(--t4);line-height:1;line-height:round(1em,1px);font-weight:850;letter-spacing:-.018em}
-h2{margin-bottom:clamp(var(--s6),3vw,var(--s12))}
+h1.t,h2,.next a{font-family:"AK Display",Archivo,Arial,sans-serif;font-size:var(--t4);line-height:1;line-height:round(1em,1px);font-weight:850;letter-spacing:-.018em}
+h2{font-size:var(--t35);margin-bottom:clamp(var(--s4),2vw,var(--s8))}
 h3{font-size:var(--t2);line-height:1.2;font-weight:750;letter-spacing:-.012em}
 
-/* Työt: jokainen kuva samassa koossa ja kuvasuhteessa (D14, D90) */
+/* Työt: yksi iso kärkityö, kaikki muut samassa koossa ja kuvasuhteessa (D14, D90, D147) */
 .works{display:grid;gap:clamp(2.5rem,5vw,4rem) var(--g)}
 .work{min-width:0;position:relative}
 .pic{display:block;aspect-ratio:4/3;overflow:hidden;background:#fff}
 .pic>img{width:100%;height:100%;object-fit:cover}
-.work h3{padding-top:var(--s4)}
-.work h3 a{text-decoration:none}
+.work h2,.work h3{padding-top:var(--s4);margin:0}
+.work h2 a,.work h3 a{text-decoration:none}
+.karki .pic{aspect-ratio:16/10;background:#000}
 .work p{color:var(--ink2);margin-top:var(--s1)}
 .work p.d{color:var(--ink);max-width:46ch}
 .work .links{margin-top:var(--s1)}
@@ -124,21 +126,17 @@ h3{font-size:var(--t2);line-height:1.2;font-weight:750;letter-spacing:-.012em}
 .kuvassa{position:relative}
 .kuvassa .stop{bottom:var(--s2)}
 
-.os{display:grid;gap:var(--s6) var(--g)}
-.os h3{margin-bottom:var(--s1)}
-.os p{color:var(--ink2);max-width:34ch}
-
 .tie{display:grid;gap:var(--s8) var(--g)}
 .tie h2{margin-bottom:0}
 .tie .lead{max-width:26ch}
+.tie .links{margin-top:calc(var(--s4)*-1)}
 .txt p{max-width:62ch;line-height:1.55}
 .txt p+p{margin-top:var(--s4)}
-.txt .links{margin-top:var(--s4)}
 .rivit>div{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--s4);padding-block:var(--s2)}
 .rivit dt{color:var(--ink2);font-variant-numeric:tabular-nums}
 
 footer{--focus:#fff;position:relative;background:var(--red);color:#fff;padding-block:var(--section) calc(var(--section) + env(safe-area-inset-bottom))}
-footer h2{margin-bottom:var(--s6)}
+footer h2{font-size:var(--t4);margin-bottom:var(--s6)}
 footer .button{--color:var(--ink);--hover:1.6}
 footer .links{margin-top:var(--s4)}
 footer .links a{text-decoration-color:rgb(255 255 255 / .6)}
@@ -157,23 +155,26 @@ footer .links a{text-decoration-color:rgb(255 255 255 / .6)}
 .kuvat .keski img{object-position:50% 50%}
 .next{padding-block:0 var(--section)}
 .next h2{margin-bottom:0;color:var(--ink2)}
-.next a{display:inline-block;font-family:"AK Display",Archivo,Arial,sans-serif;font-size:var(--t4);font-weight:850;line-height:1.1;letter-spacing:-.018em;text-decoration:none;padding-block:var(--s1)}
+.next a{display:inline-block;line-height:1.1;text-decoration:none;padding-block:var(--s1)}
 @media (hover:hover){.next a:hover{color:var(--red)}}
 
 @media (min-width:480px){.koti span{display:block}}
 @media (min-width:760px){
   .intro{grid-template-columns:5fr 7fr;align-items:start}
-  .works{grid-template-columns:1fr 1fr}
-  .os{grid-template-columns:1fr 1fr}
+  .works{grid-template-columns:repeat(3,1fr)}
+  .brandit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g)}
+  .brandit .works{grid-column:2/-1;grid-template-columns:1fr 1fr}
   .kohdat{grid-template-columns:1fr 1fr}
   .kuvat{grid-template-columns:1fr 1fr}
   .kuvat .koko{grid-column:1/-1}
 }
 @media (min-width:1000px){
-  .os{grid-template-columns:repeat(4,1fr)}
-  .tie{grid-template-columns:5fr 7fr;row-gap:var(--s12)}
-  .tie h2{grid-row:1/4}
-  .tie>*{grid-column:2}
+  /* Sama kolmen palstan ruudukko koko etusivulla (D141) */
+  .intro{grid-template-columns:repeat(3,1fr)}
+  .intro .karki{grid-column:2/-1}
+  .tie{grid-template-columns:repeat(3,1fr);row-gap:var(--s12)}
+  .tie h2{grid-row:1/5}
+  .tie>*{grid-column:2/-1}
   .tie h2{grid-column:1}
   .proj{grid-template-columns:5fr 7fr;align-items:start}
   .kohdat{grid-template-columns:repeat(3,1fr)}
